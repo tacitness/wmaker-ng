@@ -39,7 +39,7 @@ jobs:
           - { target: x86_64-unknown-linux-musl, stage: amd64-musl, arch: amd64, libc: musl }
           - { target: aarch64-unknown-linux-musl, stage: arm64-musl, arch: arm64, libc: musl }
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # tags needed for version derivation
       - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable
@@ -57,7 +57,7 @@ jobs:
       - name: Tarball
         if: matrix.tarball != 'skip'
         run: scripts/tarball.sh ${{ matrix.arch }} ${{ matrix.libc }} ${{ matrix.stage }}
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@de8bc72f4cf4a546958b999b567df0916d3b6a9a # v7.0.2
         with:
           name: dist-${{ matrix.stage }}
           path: dist/
@@ -69,8 +69,8 @@ jobs:
     needs: build
     runs-on: wmaker-ng-ci-build
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@23185467223d9f1d0d4131279ef0584d3b034750 # v8.0.2
         with:
           pattern: dist-*
           path: dist/
@@ -111,7 +111,7 @@ jobs:
               make packages
               chown -R "$HOST_UID:$HOST_GID" dist
             '
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@de8bc72f4cf4a546958b999b567df0916d3b6a9a # v7.0.2
         with:
           name: packages
           path: dist/pkg/
@@ -129,8 +129,8 @@ jobs:
       ECR_PUBLIC_ALIAS: ${{ vars.ECR_PUBLIC_ALIAS || 'y6d2s4r6' }}
       ECR_PUBLIC_REPO: ${{ vars.ECR_PUBLIC_SANDBOX_REPO || 'wmaker-ai-sandbox' }}
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@23185467223d9f1d0d4131279ef0584d3b034750 # v8.0.2
         with:
           name: dist-amd64-gnu
           path: dist/
@@ -140,7 +140,7 @@ jobs:
         run: install -m 0755 dist/bin/amd64-gnu/ai-mcp sandbox/ai-mcp
       - name: Configure AWS credentials (OIDC)
         if: env.HAS_ECR_PUBLIC == 'true'
-        uses: aws-actions/configure-aws-credentials@254c19bd240aabef8777f48595e9d2d7b972184b # v6.2.1
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: us-east-1
@@ -185,13 +185,13 @@ jobs:
       HAS_REPOS: ${{ vars.AWS_ROLE_ARN != '' && vars.REPOS_BUCKET != '' }}
       HAS_AUR: ${{ vars.AUR_PUBLISH == 'true' && vars.AWS_ROLE_ARN != '' }}
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@23185467223d9f1d0d4131279ef0584d3b034750 # v8.0.2
         with:
           pattern: dist-*
           path: dist/
           merge-multiple: true
-      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+      - uses: actions/download-artifact@23185467223d9f1d0d4131279ef0584d3b034750 # v8.0.2
         with:
           name: packages
           path: dist/pkg/
@@ -199,7 +199,7 @@ jobs:
         run: echo "PKG_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
       - name: Configure AWS credentials (OIDC)
         if: env.HAS_AWS == 'true'
-        uses: aws-actions/configure-aws-credentials@254c19bd240aabef8777f48595e9d2d7b972184b # v6.2.1
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
           aws-region: ${{ env.AWS_REGION }}
