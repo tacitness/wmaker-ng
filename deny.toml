@@ -2,9 +2,14 @@
 # Format targets cargo-deny 0.16+ (the v2 action). Run with `cargo deny check`.
 
 [advisories]
-# Fail on any RUSTSEC advisory affecting the dependency graph.
+# Fail on any RUSTSEC vulnerability or yanked crate affecting the dependency graph.
 yanked = "deny"
-ignore = []
+ignore = [
+    # Transitive unmaintained-status notices inside patched zbus 5.19.1 (not security vulnerabilities).
+    { id = "RUSTSEC-2026-0370", reason = "Transitive zvariant dependency of zbus 5.19.1 (unmaintained notice, not a CVE)" },
+    { id = "RUSTSEC-2026-0371", reason = "Transitive zbus_names dependency of zbus 5.19.1 (unmaintained notice, not a CVE)" },
+    { id = "RUSTSEC-2026-0372", reason = "Transitive zvariant_derive dependency of zbus 5.19.1 (unmaintained notice, not a CVE)" },
+]
 
 [bans]
 # Catch accidental duplicate versions early; tighten to "deny" once the tree

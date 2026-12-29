@@ -44,7 +44,7 @@ x11rb = { version = "0.13.2", default-features = false }
 zbus = { version = "5.16.0", default-features = false, features = ["tokio"] }
 
 # Model Context Protocol server runtime — the heart of wmaker-ai (PLAN §5).
-rmcp = { version = "2.1.0", default-features = false }
+rmcp = { version = "3.17", default-features = false }
 
 # Async runtime for the event-driven companions.
 tokio = { version = "1.52.3", default-features = false }
